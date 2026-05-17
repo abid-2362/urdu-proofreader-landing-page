@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html class="dark" dir="rtl" lang="ur">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>اردو پروف ریڈر - پیشہ ورانہ اردو تصحیح اور املا کا سافٹ ویئر</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="اردو پروف ریڈر ایک جدید، پیشہ ورانہ اور خودکار اردو تصحیح کا سافٹ ویئر ہے جو املا، گرامر، رموزِ اوقاف اور قرآنی حوالہ جات کی درستی کو یقینی بناتا ہے۔ جمیل نوری نستعلیق کے ساتھ بہترین تحریری تجربہ۔"/>
+  <meta name="keywords" content="اردو پروف ریڈر, اردو املا, اردو گرامر, جمیل نوری نستعلیق, قرآنی حوالہ جات, اسمارٹ اسپیس, اردو ایڈیٹر, Urdu Proofreader, Urdu spell checker, Nastaleeq, Urdu editor"/>
+  <meta name="author" content="Abid Productions"/>
+  
+  <!-- CSS Framework & Icons -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Google Fonts - Fallbacks & UI -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaleeq+Urdu:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Jameel Noori Nastaleeq Font Import */
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq';
+      src: url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff2') format('woff2'),
+           url('https://fonts.cdnfonts.com/css/jameel-noori-nastaleeq') format('woff2');
+      font-display: swap;
+    }
+
+    /* Scrollbar Style for Professional Noir Look */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1326;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2563EB;
+    }
+
+    /* Core typography bindings with proper line-height scaling for Nastaleeq script */
+    .font-nastaleeq {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaleeq Urdu', 'Noto Serif', serif;
+      line-height: 2.1 !important;
+      direction: rtl;
+    }
+    .font-nastaleeq-title {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Serif', serif;
+      line-height: 1.6 !important;
+      direction: rtl;
+    }
+
+    /* Tonal Layering & Premium UI Effects */
+    .glass-panel {
+      background: rgba(23, 31, 51, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.4);
+    }
+    
+    .glass-panel-heavy {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    /* Custom caret and highlights */
+    .editor-highlight-spelling {
+      background: rgba(220, 38, 38, 0.15);
+      border-bottom: 2px solid #DC2626;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .editor-highlight-spelling:hover {
+      background: rgba(220, 38, 38, 0.3);
+      box-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
+    }
+
+    .editor-highlight-combined {
+      background: rgba(37, 99, 235, 0.15);
+      border-bottom: 2px dashed #2563EB;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .editor-highlight-combined:hover {
+      background: rgba(37, 99, 235, 0.3);
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.4);
+    }
+
+    .editor-highlight-quranic {
+      background: rgba(124, 58, 237, 0.15);
+      border-bottom: 2px solid #7C3AED;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .editor-highlight-quranic:hover {
+      background: rgba(124, 58, 237, 0.3);
+      box-shadow: 0 0 8px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Custom Selection Styling */
+    ::selection {
+      background: rgba(37, 99, 235, 0.3);
+      color: #dae2fd;
+    }
+
+    /* Material symbols vertical alignment fix */
+    .material-symbols-outlined {
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Scanning line keyframes */
+    @keyframes scan {
+      0% { top: 0%; opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .scanning-active {
+      animation: scan 1.5s ease-in-out infinite;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error": "#ffb4ab",
+            "surface-dim": "#0b1326",
+            "background": "#0b1326",
+            "on-surface": "#dae2fd",
+            "surface": "#0b1326",
+            "surface-deep": "#0F172A",
+            "surface-bright": "#334155",
+            "surface-subtle": "#1E293B",
+            "surface-container": "#171f33",
+            "surface-container-low": "#131b2e",
+            "surface-container-lowest": "#060e20",
+            "surface-container-high": "#222a3d",
+            "surface-container-highest": "#2d3449",
+            "on-surface-variant": "#c2c6d6",
+            "primary": "#adc6ff",
+            "urdu-text-primary": "#F8FAFC",
+            "action-blue": "#2563EB",
+            "error-red": "#DC2626",
+            "highlight-purple": "#7C3AED",
+            "outline": "#8c909f",
+            "outline-variant": "#424754",
+          },
+          fontFamily: {
+            "nastaleeq": ["Jameel Noori Nastaleeq", "Noto Nastaleeq Urdu", "Noto Serif", "serif"],
+            "body": ["Inter", "sans-serif"],
+            "mono": ["JetBrains Mono", "monospace"],
+            "serif": ["Noto Serif", "serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-x-hidden selection:bg-action-blue/30">
+
+  <!-- Floating Ambient Glow Backgrounds -->
+  <div class="absolute top-24 left-1/4 -z-20 w-96 h-96 bg-action-blue/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="absolute top-[800px] right-10 -z-20 w-[450px] h-[450px] bg-highlight-purple/5 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-[2200px] left-10 -z-20 w-80 h-80 bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <!-- Header Section -->
+  <header class="sticky top-0 z-50 w-full bg-surface-container/85 backdrop-blur-md border-b border-surface-bright/50">
+    <div class="flex flex-row-reverse justify-between items-center w-full px-6 sm:px-12 h-16 max-w-screen-2xl mx-auto">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex flex-row-reverse items-center gap-3 group">
+        <div class="w-10 h-10 bg-action-blue/20 text-action-blue rounded-xl flex items-center justify-center border border-action-blue/30 group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+          <span class="material-symbols-outlined text-2xl">translate</span>
+        </div>
+        <div class="font-nastaleeq-title text-2xl text-primary font-bold group-hover:text-white transition-colors">اردو پروف ریڈر</div>
+      </a>
+      
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex flex-row-reverse gap-8 font-nastaleeq text-base">
+        <a class="text-white border-b-2 border-action-blue pb-1" href="#features">سافٹ ویئر کی خصوصیات</a>
+        <a class="text-on-surface-variant hover:text-action-blue transition-colors duration-200" href="#demo">لائیو لیبارٹری</a>
+        <a class="text-on-surface-variant hover:text-action-blue transition-colors duration-200" href="#shortcuts">کی بورڈ شارٹ کٹس</a>
+        <a class="text-on-surface-variant hover:text-action-blue transition-colors duration-200" href="#pricing">قیمتیں اور لائسنس</a>
+      </nav>
+      
+      <!-- Call To Action -->
+      <div class="flex items-center gap-4">
+        <a href="#pricing" class="bg-action-blue hover:bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-nastaleeq shadow-lg shadow-action-blue/20 hover:shadow-action-blue/40 scale-95 active:scale-90 transition-all">
+          ڈاؤن لوڈ کریں
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-12 px-6 sm:px-12 max-w-screen-2xl mx-auto overflow-hidden">
+      <div class="flex flex-col items-center text-center space-y-8 max-w-4xl mx-auto">
+        
+        <!-- Premium Product Badge -->
+        <div class="inline-flex flex-row-reverse items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container border border-surface-bright/60 text-xs font-mono text-primary select-none animate-bounce">
+          <span class="inline-block w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+          <span>v2.5.0 مستحکم ورژن اب دستیاب ہے</span>
+        </div>
+
+        <!-- Main Captivating Heading -->
+        <h1 class="font-nastaleeq text-5xl md:text-6xl text-urdu-text-primary leading-snug drop-shadow-lg max-w-3xl">
+          اردو لکھیں اب کامل <span class="text-transparent bg-clip-text bg-gradient-to-l from-action-blue to-cyan-400 font-bold">لغوی درستی</span> کے ساتھ
+        </h1>
+        
+        <!-- Detailed Subheading -->
+        <p class="font-nastaleeq text-xl md:text-2xl text-on-surface-variant max-w-2xl leading-relaxed">
+          ادیبوں، صحافیوں، اور علم و تحقیق کے شائقین کے لیے ایک جدید ڈیجیٹل اسسٹنٹ۔ املا، گرامر، رموزِ اوقاف اور قرآنی حوالہ جات کی درستی اب صرف ایک کلک میں۔
+        </p>
+        
+        <!-- CTA Action Buttons -->
+        <div class="flex flex-col sm:flex-row-reverse gap-4 w-full sm:w-auto pt-4">
+          <a href="#pricing" class="bg-action-blue text-white px-8 py-4 rounded-2xl font-nastaleeq text-xl text-center hover:shadow-[0_0_25px_rgba(37,99,235,0.4)] hover:-translate-y-1 transition-all duration-300">
+            مفت آزمائشی ورژن حاصل کریں
+          </a>
+          <a href="#demo" class="border border-surface-bright bg-surface-subtle hover:bg-surface-bright text-on-surface px-8 py-4 rounded-2xl font-nastaleeq text-xl text-center hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+            <span>لائیو ڈیمو کا تجربہ کریں</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulator: The "Proofreading Lab" -->
+    <section id="demo" class="px-6 sm:px-12 py-16 bg-surface-container-lowest border-y border-surface-bright/30">
+      <div class="max-w-7xl mx-auto space-y-10">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row-reverse items-center justify-between gap-6 border-b border-surface-bright/40 pb-6">
+          <div class="text-right">
+            <h2 class="font-nastaleeq text-3xl md:text-4xl text-urdu-text-primary mb-2">لائیو تصحیح کی لیبارٹری</h2>
+            <p class="font-nastaleeq text-base text-on-surface-variant">نیچے موجود ایڈیٹر میں ٹائپ کریں یا نمونہ کا متن لوڈ کر کے املا، رموزِ اوقاف اور گرامر چیکر کا لائیو مشاہدہ کریں۔</p>
+          </div>
+          
+          <!-- Sample Load and Utility Panel -->
+          <div class="flex flex-wrap gap-3">
+            <button id="btn-load-sample" class="bg-surface-subtle border border-surface-bright hover:border-action-blue hover:text-white px-4 py-2.5 rounded-xl font-nastaleeq text-sm text-on-surface transition-all duration-300 flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">description</span>
+              <span>ٹیسٹ فائل لوڈ کریں</span>
+            </button>
+            <button id="btn-clear-editor" class="bg-surface-subtle border border-surface-bright hover:border-error-red hover:text-white px-4 py-2.5 rounded-xl font-nastaleeq text-sm text-on-surface transition-all duration-300 flex items-center gap-2">
+              <span class="material-symbols-outlined text-lg">delete</span>
+              <span>صاف کریں</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Notification Toast Container -->
+        <div id="toast-notification" class="hidden fixed bottom-6 left-6 z-[100] bg-surface-container-high border border-action-blue/50 text-on-surface px-5 py-3 rounded-2xl shadow-2xl font-nastaleeq text-sm flex items-center gap-3 transition-all duration-300">
+          <span class="material-symbols-outlined text-action-blue" id="toast-icon">info</span>
+          <span id="toast-text">تبدیلیاں کامیابی سے نافذ ہو گئیں۔</span>
+        </div>
+
+        <!-- The Interactive Software Mockup Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- Column 1: Main Application Interface Simulator (9 Cols) -->
+          <div class="lg:col-span-9 flex flex-col glass-panel rounded-3xl overflow-hidden shadow-2xl min-h-[580px]">
+            
+            <!-- Window Title bar -->
+            <div class="bg-surface-container-high px-6 py-4 flex flex-row-reverse justify-between items-center border-b border-surface-bright/50 select-none">
+              <!-- Window control dots -->
+              <div class="flex items-center gap-2">
+                <span class="w-3.5 h-3.5 rounded-full bg-red-500/80 hover:bg-red-500 transition-all cursor-pointer"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-yellow-500/80 hover:bg-yellow-500 transition-all cursor-pointer"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-green-500/80 hover:bg-green-500 transition-all cursor-pointer"></span>
+              </div>
+              <!-- File title and locking status -->
+              <div class="flex items-center gap-2 font-mono text-xs text-on-surface-variant font-bold">
+                <span class="material-symbols-outlined text-sm text-action-blue animate-pulse">cloud_done</span>
+                <span>sample_errors.upf* - اردو پروف ریڈر</span>
+              </div>
+              <div class="w-16"></div>
+            </div>
+
+            <!-- Toolbar Panel -->
+            <div class="bg-surface-container/60 border-b border-surface-bright/40 px-6 py-3.5 flex flex-row-reverse flex-wrap gap-4 items-center justify-between select-none">
+              
+              <!-- Left side: Text Formats -->
+              <div class="flex flex-row-reverse items-center gap-1">
+                <button id="btn-bold" class="w-9 h-9 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-white flex items-center justify-center transition-colors" title="Ctrl+B">
+                  <span class="material-symbols-outlined text-xl">format_bold</span>
+                </button>
+                <button id="btn-italic" class="w-9 h-9 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-white flex items-center justify-center transition-colors" title="Ctrl+I">
+                  <span class="material-symbols-outlined text-xl">format_italic</span>
+                </button>
+                <button id="btn-underline" class="w-9 h-9 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-white flex items-center justify-center transition-colors" title="Ctrl+U">
+                  <span class="material-symbols-outlined text-xl">format_underlined</span>
+                </button>
+                <div class="h-6 w-px bg-surface-bright mx-2"></div>
+                
+                <!-- Highlight Controls -->
+                <div class="relative">
+                  <button id="btn-highlight" class="w-9 h-9 rounded-lg hover:bg-surface-bright text-on-surface-variant hover:text-white flex items-center justify-center transition-colors" title="کسٹم ہائی لائٹ">
+                    <span class="material-symbols-outlined text-xl">border_color</span>
+                  </button>
+                  <!-- Colors dropup/dropdown menu -->
+                  <div id="highlight-menu" class="hidden absolute top-11 right-0 bg-surface-container-high border border-surface-bright/80 rounded-xl shadow-2xl p-2.5 flex flex-col gap-1.5 z-50 w-28">
+                    <button class="w-full text-right px-2.5 py-1.5 rounded hover:bg-surface-bright text-yellow-300 font-nastaleeq text-xs flex items-center justify-between" data-color="yellow">
+                      <span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span>
+                      <span>پیلا ہائی لائٹ</span>
+                    </button>
+                    <button class="w-full text-right px-2.5 py-1.5 rounded hover:bg-surface-bright text-emerald-300 font-nastaleeq text-xs flex items-center justify-between" data-color="green">
+                      <span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
+                      <span>سبز ہائی لائٹ</span>
+                    </button>
+                    <button class="w-full text-right px-2.5 py-1.5 rounded hover:bg-surface-bright text-purple-300 font-nastaleeq text-xs flex items-center justify-between" data-color="purple">
+                      <span class="w-3 h-3 rounded-full bg-purple-400 inline-block"></span>
+                      <span>جامنی ہائی لائٹ</span>
+                    </button>
+                    <button class="w-full text-right px-2.5 py-1.5 rounded hover:bg-surface-bright text-on-surface font-nastaleeq text-xs" data-color="none">
+                      <span>صاف کریں</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Center side: Batch Actions -->
+              <div class="flex flex-row-reverse items-center gap-3">
+                <button id="btn-smart-space" class="bg-surface-subtle border border-surface-bright hover:border-action-blue hover:text-white px-4 py-2 rounded-xl font-nastaleeq text-xs text-on-surface flex items-center gap-2 transition-all duration-300" title="اسمارٹ اسپیس کی بورڈ شارٹ کٹ: Ctrl+Alt+S">
+                  <span class="material-symbols-outlined text-base text-action-blue">space_bar</span>
+                  <span>اسمارٹ اسپیس کلین اپ</span>
+                </button>
+                <button id="btn-punctuation" class="bg-surface-subtle border border-surface-bright hover:border-highlight-purple hover:text-white px-4 py-2 rounded-xl font-nastaleeq text-xs text-on-surface flex items-center gap-2 transition-all duration-300" title="رموزِ اوقاف کی بورڈ شارٹ کٹ: Ctrl+Alt+P">
+                  <span class="material-symbols-outlined text-base text-highlight-purple">auto_fix_high</span>
+                  <span>رموزِ اوقاف درستگی</span>
+                </button>
+              </div>
+
+              <!-- Right side: Control Flow Actions -->
+              <div class="flex flex-row-reverse items-center gap-3">
+                <button id="btn-scan" class="bg-action-blue text-white px-5 py-2 rounded-xl font-nastaleeq text-xs hover:shadow-[0_0_15px_rgba(37,99,235,0.4)] hover:bg-blue-600 transition-all duration-300 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-base">search</span>
+                  <span>اسکین کریں</span>
+                </button>
+                <button id="btn-fix-all" class="bg-emerald-600 text-white px-5 py-2 rounded-xl font-nastaleeq text-xs hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] hover:bg-emerald-500 transition-all duration-300 flex items-center gap-2 hidden">
+                  <span class="material-symbols-outlined text-base">done_all</span>
+                  <span>تمام اغلاط درست کریں</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Workspace Layout (Editor and Floating overlay) -->
+            <div class="flex-1 flex flex-col relative bg-surface-deep min-h-[350px]">
+              
+              <!-- Scanning Animation Bar overlay -->
+              <div id="scan-bar" class="hidden absolute left-0 w-full h-1.5 bg-gradient-to-r from-transparent via-action-blue to-transparent shadow-[0_0_15px_rgba(37,99,235,0.8)] z-10"></div>
+              
+              <!-- Content Editor Canvas -->
+              <div id="editor-textarea" class="flex-1 font-nastaleeq text-2xl text-urdu-text-primary p-8 outline-none text-right overflow-y-auto" contenteditable="true" spellcheck="false" placeholder="ٹائپ کرنا شروع کریں یا اوپر 'ٹیسٹ فائل لوڈ کریں' پر کلک کریں...">شائد آپ کو معلوم نہیں کہ اردو لکھنا اب نہایت آسان ہو گیا ہے۔ میں نے پہلے بھی عرض کیا تھا کہ وہ یہ کام کرلیا کرے گا لیکن اس نے توجہ نہیں دی۔ قرآن پاک میں ارشادِ باری تعالیٰ ہے: (البقرہ:255) جو کہ نہایت برکت والی آیت ہے۔ تحریر کو بہتر بنانے کےلئے ہمیں رموزِ اوقاف کا خیال رکھنا چاہئیے۔</div>
+            </div>
+
+            <!-- Editor Status Bar -->
+            <div class="bg-surface-container-low px-6 py-2.5 flex flex-row-reverse justify-between items-center border-t border-surface-bright/40 select-none font-mono text-xs text-on-surface-variant">
+              <div class="flex items-center gap-4">
+                <span>حروف: <span id="char-count" class="font-bold text-primary">0</span></span>
+                <span>الفاظ: <span id="word-count" class="font-bold text-primary">0</span></span>
+              </div>
+              <div class="flex items-center gap-2 font-nastaleeq text-xs text-action-blue">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>مقامی گرامر انجن چالو ہے</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Mistakes Dock Panel Sidebar (3 Cols) -->
+          <div class="lg:col-span-3 flex flex-col bg-surface-container/60 border border-surface-bright/50 rounded-3xl overflow-hidden shadow-2xl">
+            
+            <!-- Mistakes Dock Header -->
+            <div class="px-5 py-4 bg-surface-container border-b border-surface-bright/50 flex flex-row-reverse justify-between items-center select-none">
+              <div class="flex flex-row-reverse items-center gap-2 font-nastaleeq text-base text-urdu-text-primary font-bold">
+                <span class="material-symbols-outlined text-lg text-error-red animate-pulse">error</span>
+                <span>تلافیِ اغلاط (مسٹیک ڈاک)</span>
+              </div>
+              <span id="mistake-badge" class="bg-red-500/10 text-red-400 font-mono text-xs font-bold px-2.5 py-0.5 rounded-full border border-red-500/30">0</span>
+            </div>
+
+            <!-- Mistakes Dock Container -->
+            <div id="dock-cards" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3 min-h-[300px]">
+              
+              <!-- Initial Empty State -->
+              <div id="dock-empty" class="flex flex-col items-center justify-center text-center h-full text-on-surface-variant py-10 space-y-4 select-none">
+                <span class="material-symbols-outlined text-5xl text-surface-bright animate-bounce">spellcheck</span>
+                <p class="font-nastaleeq text-sm leading-relaxed max-w-[200px]">
+                  دستاویز کا جائزہ لینے کے لیے بائیں جانب **'اسکین کریں'** پر کلک کریں۔
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Interactive Context Suggestion Box -->
+    <div id="suggestion-popover" class="hidden absolute bg-surface-container-high border-2 border-surface-bright rounded-2xl shadow-[0_10px_35px_rgba(0,0,0,0.5)] p-4 w-72 z-[100] transition-opacity duration-300">
+      <div class="flex flex-row-reverse justify-between items-start mb-2.5 pb-2 border-b border-surface-bright/40 select-none">
+        <span id="popover-badge" class="font-nastaleeq text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md">املا کی غلطی</span>
+        <button id="popover-close-btn" class="text-on-surface-variant hover:text-white transition-colors">
+          <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+      </div>
+      <p id="popover-desc" class="font-nastaleeq text-sm text-on-surface-variant mb-4 text-right">ہمزہ کی غیر ضروری علامت۔</p>
+      
+      <!-- Replacement Suggestions Chips -->
+      <div class="space-y-2 mb-4">
+        <div class="text-right text-xs text-on-surface-variant font-nastaleeq">تجویز کردہ درست متبادل:</div>
+        <div id="popover-chips" class="flex flex-wrap gap-2 justify-end">
+          <!-- Popover suggestion chips injected dynamically -->
+        </div>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="flex flex-row-reverse gap-2 pt-3.5 border-t border-surface-bright/40">
+        <button id="popover-apply-btn" class="bg-action-blue hover:bg-blue-600 text-white font-nastaleeq text-xs px-4 py-2 rounded-xl transition-all duration-200 flex-1">
+          درست کریں
+        </button>
+        <button id="popover-ignore-btn" class="bg-surface-subtle hover:bg-surface border border-surface-bright text-on-surface font-nastaleeq text-xs px-3 py-2 rounded-xl transition-all duration-200">
+          نظر انداز
+        </button>
+      </div>
+    </div>
+
+    <!-- Software Showcase Bento-style Showcase -->
+    <section id="features" class="px-6 sm:px-12 py-24 bg-surface">
+      <div class="max-w-7xl mx-auto space-y-16">
+        
+        <!-- Section Title -->
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="font-nastaleeq text-4xl md:text-5xl text-urdu-text-primary leading-tight">طاقتور خصوصیات کا حسین امتزاج</h2>
+          <p class="font-nastaleeq text-lg text-on-surface-variant">ہمارا سافٹ ویئر روایتی خطاطی کے حسن اور جدید لسانی کمپیوٹنگ کے اصولوں کا بہترین امتزاج ہے۔</p>
+          <div class="h-1 w-28 bg-gradient-to-r from-transparent via-action-blue to-transparent mx-auto"></div>
+        </div>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Intelligent Spelling Check (Spans 2 Cols) -->
+          <div class="md:col-span-2 glass-panel p-8 md:p-10 rounded-[2rem] flex flex-col justify-between hover:border-action-blue/60 transition-all duration-500 group relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-bl from-action-blue/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            <div>
+              <div class="w-14 h-14 bg-action-blue/15 text-action-blue rounded-2xl flex items-center justify-center border border-action-blue/20 mb-6 group-hover:scale-110 group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-3xl">spellcheck</span>
+              </div>
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary mb-4 font-bold">ذہین املا کی تصحیح (Intelligent Spell Checking)</h3>
+              <p class="font-nastaleeq text-base text-on-surface-variant leading-loose mb-6">
+                لاکھوں مستند اردو الفاظ پر مشتمل ایک وسیع بلٹ ان لغت جو آپ کی تحریر کا گہرائی سے تجزیہ کرتی ہے۔ سافٹ ویئر نہ صرف عام غلطیوں کی نشاندہی کرتا ہے بلکہ سیاق و سباق کے مطابق موزوں ترین الفاظ کے متبادل اور سجیشن پیش کرتا ہے۔
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3.5 py-1.5 bg-surface-bright/50 border border-outline-variant/30 rounded-lg text-label-mono text-primary font-bold">ملے ہوئے الفاظ (COMBINED WORDS)</span>
+              <span class="px-3.5 py-1.5 bg-surface-bright/50 border border-outline-variant/30 rounded-lg text-label-mono text-primary font-bold">سیاق و سباق (CONTEXT AWARE)</span>
+              <span class="px-3.5 py-1.5 bg-surface-bright/50 border border-outline-variant/30 rounded-lg text-label-mono text-primary font-bold">خودکار تصحیح (AUTO-FIX)</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Auto-Replacement System -->
+          <div class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between hover:border-action-blue/60 transition-all duration-500 group relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-bl from-highlight-purple/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            <div>
+              <div class="w-14 h-14 bg-highlight-purple/15 text-highlight-purple rounded-2xl flex items-center justify-center border border-highlight-purple/20 mb-6 group-hover:scale-110 group-hover:bg-highlight-purple group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-3xl">auto_fix_high</span>
+              </div>
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary mb-4 font-bold">خودکار متبادلات (Auto-Replace)</h3>
+              <p class="font-nastaleeq text-base text-on-surface-variant leading-loose">
+                کثرت سے ہونے والی املا کی سنگین غلطیوں کو لائیو درست کریں۔ آپ اپنی مرضی کے مطابق ذاتی اصول (Rules) شامل کر سکتے ہیں، یا CSV فائلوں کے ذریعے کسٹم رولز کو درآمد اور برآمد کر سکتے ہیں۔
+              </p>
+            </div>
+            <div class="pt-6 border-t border-surface-bright/30 text-label-mono text-highlight-purple font-mono font-bold text-xs select-none">
+              INSTANT AUTO-CORRECTION ENGINE
+            </div>
+          </div>
+
+          <!-- Card 3: Grammar & Punctuation -->
+          <div class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between hover:border-action-blue/60 transition-all duration-500 group relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-bl from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            <div>
+              <div class="w-14 h-14 bg-emerald-500/15 text-emerald-400 rounded-2xl flex items-center justify-center border border-emerald-500/20 mb-6 group-hover:scale-110 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-3xl">space_bar</span>
+              </div>
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary mb-4 font-bold">اسمارٹ اسپیس اور رموزِ اوقاف</h3>
+              <p class="font-nastaleeq text-base text-on-surface-variant leading-loose">
+                بغیر کسی فاصلے کے لکھے گئے الفاظ کے درمیان خودکار مناسب فاصلہ پیدا کریں (جیسے 'کرلیا' کو 'کر لیا') اور تحریر میں انگریزی کی بورڈ سے ٹائپ کردہ رموزِ اوقاف کو خودکار اردو علامات میں تبدیل کریں۔
+              </p>
+            </div>
+            <div class="pt-6 border-t border-surface-bright/30 text-label-mono text-emerald-400 font-mono font-bold text-xs select-none">
+              BATCH SPACE & PUNCTUATION CLEANER
+            </div>
+          </div>
+
+          <!-- Card 4: Dictionary & Learning Management (Spans 2 Cols) -->
+          <div class="md:col-span-2 glass-panel p-8 md:p-10 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center hover:border-action-blue/60 transition-all duration-500 group relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-bl from-action-blue/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+            <div class="flex-1">
+              <div class="w-14 h-14 bg-action-blue/15 text-action-blue rounded-2xl flex items-center justify-center border border-action-blue/20 mb-6 group-hover:scale-110 group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-3xl">menu_book</span>
+              </div>
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary mb-4 font-bold">ذاتی لغت اور کسٹم بلیک لسٹ</h3>
+              <p class="font-nastaleeq text-base text-on-surface-variant leading-loose">
+                سافٹ ویئر کو مزید سمارٹ بنائیں۔ اپنے خاص ناموں (Proper Nouns) کو اپنی ذاتی لغت میں محفوظ کریں تاکہ وہ دوبارہ غلطیوں کے طور پر ظاہر نہ ہوں۔ بلیک لسٹ کے ذریعے آپ مخصوص الفاظ کو ممنوعہ بھی قرار دے سکتے ہیں۔ کسٹم ڈکشنریز کو سنگل زپ فائل (ZIP) پیکیج میں آسانی سے شیئر کریں۔
+              </p>
+            </div>
+            <div class="flex-shrink-0 w-full md:w-1/3 grid grid-cols-2 gap-3 select-none">
+              <div class="h-20 bg-surface-deep/80 border border-surface-bright rounded-2xl flex flex-col items-center justify-center font-mono text-xs text-primary font-bold hover:bg-surface-bright/50 transition-colors">
+                <span class="material-symbols-outlined mb-1">zip_file</span>
+                <span>IMPORT.ZIP</span>
+              </div>
+              <div class="h-20 bg-surface-deep/80 border border-surface-bright rounded-2xl flex flex-col items-center justify-center font-mono text-xs text-primary font-bold hover:bg-surface-bright/50 transition-colors">
+                <span class="material-symbols-outlined mb-1">export_notes</span>
+                <span>EXPORT.CSV</span>
+              </div>
+              <div class="h-20 bg-surface-deep/80 border border-surface-bright rounded-2xl flex flex-col items-center justify-center font-mono text-xs text-primary font-bold hover:bg-surface-bright/50 transition-colors">
+                <span class="material-symbols-outlined mb-1">lock</span>
+                <span>BLACKLIST</span>
+              </div>
+              <div class="h-20 bg-surface-deep/80 border border-surface-bright rounded-2xl flex flex-col items-center justify-center font-mono text-xs text-primary font-bold hover:bg-surface-bright/50 transition-colors">
+                <span class="material-symbols-outlined mb-1">cloud_sync</span>
+                <span>SYNC CLOUD</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Tech Feature: Quranic Validator & Mechanical Keyboards Showcase -->
+    <section id="shortcuts" class="px-6 sm:px-12 py-24 bg-surface-container-lowest border-y border-surface-bright/30">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row-reverse items-center gap-16">
+        
+        <!-- Text details -->
+        <div class="flex-1 space-y-8 text-right">
+          
+          <!-- Badge -->
+          <div class="inline-flex flex-row-reverse items-center gap-2 px-3 py-1 bg-highlight-purple/10 border border-highlight-purple/30 text-highlight-purple rounded-lg font-nastaleeq text-xs">
+            <span class="material-symbols-outlined text-sm">auto_stories</span>
+            <span>علمی اور تصدیقی مطابقت</span>
+          </div>
+
+          <h2 class="font-nastaleeq text-4xl text-urdu-text-primary font-bold leading-tight">علمی تحاریر کے لیے قرآنی حوالہ جات کی درستی</h2>
+          
+          <p class="font-nastaleeq text-lg text-on-surface-variant leading-loose">
+            سافٹ ویئر میں ایک خصوصی **قرآنی حوالہ جات کی بورڈ ویلیڈیٹر** نصب ہے۔ جب آپ کسی بھی صورت میں `(سورت کا نام:آیت کا نمبر)` لکھتے ہیں، تو سافٹ ویئر خودکار طور پر اس کا سراغ لگا کر قرآنی ڈھانچے سے تصدیق کرتا ہے کہ آیا وہ حوالہ ریاضیاتی اور مادی طور پر درست ہے یا نہیں۔
+          </p>
+
+          <!-- Shortcuts list -->
+          <div class="space-y-4 font-nastaleeq text-base">
+            <div class="flex flex-row-reverse items-center gap-3 text-on-surface group">
+              <span class="w-8 h-8 rounded-lg bg-action-blue/20 text-action-blue flex items-center justify-center group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-base">keyboard_command_key</span>
+              </span>
+              <p>مستقل استعمال کے لیے اپنی پسندیدہ شارٹ کٹس خود سیٹ کریں۔</p>
+            </div>
+            
+            <div class="flex flex-row-reverse items-center gap-3 text-on-surface group">
+              <span class="w-8 h-8 rounded-lg bg-action-blue/20 text-action-blue flex items-center justify-center group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-base">dark_mode</span>
+              </span>
+              <p>آنکھوں کے دباؤ کو کم کرنے کے لیے مکمل نیون ڈارک تھیم اور پینلز۔</p>
+            </div>
+
+            <div class="flex flex-row-reverse items-center gap-3 text-on-surface group">
+              <span class="w-8 h-8 rounded-lg bg-action-blue/20 text-action-blue flex items-center justify-center group-hover:bg-action-blue group-hover:text-white transition-all duration-300">
+                <span class="material-symbols-outlined text-base">bolt</span>
+              </span>
+              <p>مسٹیک ڈاک اور کریکشن پینلز کے ساتھ تیز ترین فلائی ریویو کی سہولت۔</p>
+            </div>
+          </div>
+
+          <!-- Active Keyboard Shortcut Visualizer in Simulator -->
+          <div class="p-5 bg-surface rounded-2xl border border-surface-bright/60 mt-4">
+            <div class="flex flex-row-reverse items-center justify-between mb-3 border-b border-surface-bright/30 pb-2">
+              <span class="font-nastaleeq text-xs font-bold text-primary">شارٹ کٹ مینیجر کی بورڈ</span>
+              <span class="font-mono text-[10px] text-on-surface-variant font-bold">STATUS: READY</span>
+            </div>
+            <div class="grid grid-cols-5 gap-2 text-center text-label-mono font-mono select-none">
+              <div id="key-ctrl" class="py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200">CTRL</div>
+              <div id="key-alt" class="py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200">ALT</div>
+              <div id="key-s" class="py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200">S (اسپیس)</div>
+              <div id="key-p" class="py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200">P (رموز)</div>
+              <div id="key-a" class="py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200">A (تمام)</div>
+            </div>
+            <p class="font-nastaleeq text-xs text-on-surface-variant mt-3 text-right">
+              حقیقی طور پر اپنے کی بورڈ سے <kbd class="px-1.5 py-0.5 bg-surface-subtle rounded border border-surface-bright text-[10px] font-mono">Ctrl + Alt + S</kbd> دبائیں اور دیکھیں کہ کس طرح اوپر کے ایڈیٹر کی سمارٹ تصحیح کام کرتی ہے!
+            </p>
+          </div>
+        </div>
+
+        <!-- Software Showcase Mockup Image with Glowing Borders -->
+        <div class="flex-1 w-full relative group">
+          <div class="absolute inset-0 bg-action-blue/20 blur-[60px] rounded-full scale-75 -z-10 group-hover:scale-90 transition-transform duration-700 pointer-events-none"></div>
+          
+          <!-- Premium Frame -->
+          <div class="bg-surface-deep rounded-[2rem] p-4 border border-surface-bright/60 shadow-[0_15px_50px_rgba(0,0,0,0.6)] overflow-hidden">
+            <div class="flex items-center gap-2 mb-4 px-2 select-none">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+              <span class="mr-4 bg-surface-subtle border border-surface-bright px-4 py-1 rounded-full text-label-mono text-on-surface-variant font-mono text-xs select-none">Urdu_Proofreader_Desktop.jpg</span>
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-surface-bright/30">
+              <!-- Screenshot pointing to the real file provided by the user in the assets folder -->
+              <img alt="Urdu Proofreader application interface showing advanced text editing with real-time error detection highlights in red and purple on a dark background. The UI features professional toolbars for text formatting and specialized buttons for punctuation cleaning and space removal." class="w-full h-auto object-cover opacity-90 group-hover:opacity-100 transition-all duration-500" src="assets/Urdu Proofreader.jpg"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing/Licensing Section Grid -->
+    <section id="pricing" class="px-6 sm:px-12 py-24 bg-surface">
+      <div class="max-w-7xl mx-auto space-y-16">
+        
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-4">
+          <h2 class="font-nastaleeq text-4xl md:text-5xl text-urdu-text-primary leading-tight">قیمتیں اور لائسنس کے منصوبے</h2>
+          <p class="font-nastaleeq text-lg text-on-surface-variant">اپنی ضرورت کے مطابق ایک بہترین منصوبہ کا انتخاب کریں اور اپنی اردو کو پیشہ ورانہ معیار فراہم کریں۔</p>
+          <div class="h-1 w-28 bg-gradient-to-r from-transparent via-action-blue to-transparent mx-auto"></div>
+        </div>
+
+        <!-- Pricing Grid Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
+          
+          <!-- Card 1: Trial Plan -->
+          <div class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between hover:border-surface-bright/90 transition-all duration-300">
+            <div class="space-y-6 text-right">
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary font-bold">مفت آزمائشی ورژن</h3>
+              <p class="font-nastaleeq text-sm text-on-surface-variant leading-relaxed">بغیر کسی چارج کے سافٹ ویئر کی خصوصیات کو پرکھنے کے لیے مثالی ورژن۔</p>
+              
+              <!-- Price display -->
+              <div class="py-4 border-y border-surface-bright/30 flex justify-between items-baseline flex-row-reverse select-none">
+                <span class="font-nastaleeq text-lg text-on-surface-variant">مفت</span>
+                <span class="font-mono text-3xl font-bold text-white">0 روپے</span>
+              </div>
+
+              <!-- Feature bullet points -->
+              <ul class="space-y-3 font-nastaleeq text-sm text-on-surface-variant leading-relaxed">
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>بنیادی لغت اور ہجے کی جانچ</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>محدود آزمائشی اسکین (20 فائلیں)</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5 text-surface-bright line-through decoration-red-500">
+                  <span class="material-symbols-outlined text-sm">close</span>
+                  <span>کلاؤڈ سنک اور شیئرنگ سسٹمز</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5 text-surface-bright line-through decoration-red-500">
+                  <span class="material-symbols-outlined text-sm">close</span>
+                  <span>قرآنی حوالہ جات کا سمارٹ ویلیڈیٹر</span>
+                </li>
+              </ul>
+            </div>
+            
+            <button class="w-full bg-surface-bright border border-surface-bright hover:bg-surface-subtle text-white px-6 py-3.5 rounded-xl font-nastaleeq text-base mt-8 transition-colors">
+              ڈاؤن لوڈ کریں (مفت آزمائش)
+            </button>
+          </div>
+
+          <!-- Card 2: Professional Plan (PRO, Featured/Highlighted) -->
+          <div class="glass-panel-heavy p-8 rounded-[2rem] flex flex-col justify-between border-2 border-action-blue shadow-[0_0_30px_rgba(37,99,235,0.2)] hover:shadow-[0_0_35px_rgba(37,99,235,0.3)] transition-all duration-300 relative group overflow-hidden">
+            <!-- Ribbon decoration -->
+            <div class="absolute top-4 left-4 bg-action-blue text-white font-nastaleeq text-[10px] px-3.5 py-1 rounded-full font-bold select-none tracking-wide animate-pulse">
+              سب سے زیادہ مقبول
+            </div>
+            
+            <div class="space-y-6 text-right">
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary font-bold">پیشہ ورانہ لائسنس (PRO)</h3>
+              <p class="font-nastaleeq text-sm text-on-surface-variant leading-relaxed">ادیبوں، صحافیوں اور پروف ریڈرز کے لیے غیر محدود رسائی کے ساتھ زندگی بھر کا لائسنس۔</p>
+              
+              <!-- Price display -->
+              <div class="py-4 border-y border-surface-bright/40 flex justify-between items-baseline flex-row-reverse select-none">
+                <span class="font-nastaleeq text-lg text-action-blue font-bold">تاحیات لائسنس</span>
+                <span class="font-mono text-3xl font-bold text-white">4,999 روپے</span>
+              </div>
+
+              <!-- Feature bullet points -->
+              <ul class="space-y-3 font-nastaleeq text-sm text-on-surface leading-relaxed">
+                <li class="flex flex-row-reverse items-center gap-2.5 text-primary">
+                  <span class="material-symbols-outlined text-sm">check_circle</span>
+                  <span>مستند تاحیات اور لامحدود فائل اسکینز</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>جدید رموزِ اوقاف اور اسمارٹ اسپیس انجن</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>قرآنی حوالہ جات کا ریاضیاتی ویلیڈیٹر</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>ذاتی لغت (ZIP/CSV درآمد اور برآمد)</span>
+                </li>
+              </ul>
+            </div>
+            
+            <button class="w-full bg-action-blue hover:bg-blue-600 text-white px-6 py-3.5 rounded-xl font-nastaleeq text-base mt-8 shadow-lg shadow-action-blue/30 transition-all duration-300">
+              پروفیشنل پرو حاصل کریں
+            </button>
+          </div>
+
+          <!-- Card 3: Corporate Plan -->
+          <div class="glass-panel p-8 rounded-[2rem] flex flex-col justify-between hover:border-surface-bright/90 transition-all duration-300">
+            <div class="space-y-6 text-right">
+              <h3 class="font-nastaleeq text-2xl text-urdu-text-primary font-bold">کارپوریٹ / پبلشنگ ہاؤس</h3>
+              <p class="font-nastaleeq text-sm text-on-surface-variant leading-relaxed">اخبارات، پبلشرز اور اداروں کے لیے مرکزی لسانی انجن اور کثیر رکنی نیٹ ورکنگ لائسنس۔</p>
+              
+              <!-- Price display -->
+              <div class="py-4 border-y border-surface-bright/30 flex justify-between items-baseline flex-row-reverse select-none">
+                <span class="font-nastaleeq text-lg text-on-surface-variant">سالانہ / کثیر لائسنس</span>
+                <span class="font-mono text-3xl font-bold text-white">رابطہ کریں</span>
+              </div>
+
+              <!-- Feature bullet points -->
+              <ul class="space-y-3 font-nastaleeq text-sm text-on-surface-variant leading-relaxed">
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>کثیر صارفین کے لیے لچکدار فلوٹنگ لائسنسز</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>کسٹم مرکزی لغت سنکرونائزیشن سروس</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>خصوصی API نیٹ ورک اور اسکرپٹ انٹیگریشن</span>
+                </li>
+                <li class="flex flex-row-reverse items-center gap-2.5">
+                  <span class="material-symbols-outlined text-sm text-action-blue">check</span>
+                  <span>24/7 ترجیحی سپورٹ اور اپ ڈیٹس</span>
+                </li>
+              </ul>
+            </div>
+            
+            <button class="w-full bg-surface-bright border border-surface-bright hover:bg-surface-subtle text-white px-6 py-3.5 rounded-xl font-nastaleeq text-base mt-8 transition-colors">
+              ہم سے رابطہ کریں
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Panel -->
+    <section class="px-6 sm:px-12 pb-24">
+      <div class="max-w-4xl mx-auto glass-panel-heavy rounded-[3rem] p-12 text-center border-2 border-action-blue/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-action-blue/10 via-transparent to-highlight-purple/5 pointer-events-none"></div>
+        <h2 class="font-nastaleeq text-4xl text-urdu-text-primary mb-6 leading-normal font-bold">اردو تحریر کو کامل اور بے داغ بنائیں</h2>
+        <p class="font-nastaleeq text-lg text-on-surface-variant mb-10 max-w-xl mx-auto leading-relaxed">
+          آج ہی اردو پروف ریڈر کا ڈیسک ٹاپ ورژن حاصل کریں اور اپنی تحریر کے املا، رموزِ اوقاف اور گرامر کو خودکار طور پر درست بنائیں۔
+        </p>
+        <div class="flex flex-col sm:flex-row-reverse justify-center gap-4 max-w-md mx-auto">
+          <button class="bg-action-blue text-white px-10 py-4.5 rounded-2xl font-nastaleeq text-xl hover:shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all flex-1">
+            ڈاؤن لوڈ فار ونڈوز (64-bit)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="bg-surface-container-lowest border-t border-surface-bright/50">
+    <div class="flex flex-col md:flex-row-reverse justify-between items-center w-full px-6 sm:px-12 py-16 gap-8 max-w-screen-2xl mx-auto font-nastaleeq text-sm select-none">
+      
+      <!-- Logo and Copyright info -->
+      <div class="flex flex-col items-center md:items-end gap-2.5">
+        <div class="font-nastaleeq-title text-xl text-primary font-bold">اردو پروف ریڈر</div>
+        <p class="text-on-surface-variant text-center md:text-right leading-relaxed">© 2026 اردو پروف ریڈر۔ جملہ حقوق محفوظ ہیں۔</p>
+      </div>
+      
+      <!-- Footer links -->
+      <nav class="flex flex-wrap justify-center gap-8 text-on-surface-variant font-medium">
+        <a class="hover:text-action-blue transition-colors" href="#">سیکیورٹی پالیسی</a>
+        <a class="hover:text-action-blue transition-colors" href="#">شرائطِ استعمال</a>
+        <a class="hover:text-action-blue transition-colors" href="#">سپورٹ سینٹر</a>
+        <a class="hover:text-action-blue transition-colors" href="#">فیس بک کمیونٹی</a>
+        <a class="hover:text-action-blue transition-colors" href="#">ٹویٹر ہیڈ کوارٹر</a>
+      </nav>
+      
+      <!-- Language / Version indicators -->
+      <div class="flex items-center gap-3 opacity-80 hover:opacity-100 transition-opacity">
+        <span class="material-symbols-outlined text-primary text-base">language</span>
+        <span class="font-mono text-xs text-on-surface tracking-wider font-bold">v2.5.0 (STABLE)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript for Interactive Simulator, Popup Context, Formatting, and Shortcuts -->
+  <script>
+    // Simulator State & Elements Selection
+    const editorTextarea = document.getElementById('editor-textarea');
+    const btnScan = document.getElementById('btn-scan');
+    const btnFixAll = document.getElementById('btn-fix-all');
+    const btnSmartSpace = document.getElementById('btn-smart-space');
+    const btnPunctuation = document.getElementById('btn-punctuation');
+    const btnLoadSample = document.getElementById('btn-load-sample');
+    const btnClearEditor = document.getElementById('btn-clear-editor');
+    
+    const dockCards = document.getElementById('dock-cards');
+    const dockEmpty = document.getElementById('dock-empty');
+    const mistakeBadge = document.getElementById('mistake-badge');
+    const mistakeCountBadge = document.getElementById('mistake-count-badge');
+    const charCount = document.getElementById('char-count');
+    const wordCount = document.getElementById('word-count');
+    const scanBar = document.getElementById('scan-bar');
+
+    // Popover elements selection
+    const popover = document.getElementById('suggestion-popover');
+    const popoverBadge = document.getElementById('popover-badge');
+    const popoverDesc = document.getElementById('popover-desc');
+    const popoverChips = document.getElementById('popover-chips');
+    const popoverApplyBtn = document.getElementById('popover-apply-btn');
+    const popoverIgnoreBtn = document.getElementById('popover-ignore-btn');
+    const popoverCloseBtn = document.getElementById('popover-close-btn');
+
+    // Toast element
+    const toast = document.getElementById('toast-notification');
+    const toastText = document.getElementById('toast-text');
+    const toastIcon = document.getElementById('toast-icon');
+
+    // Formatting Toolbar elements
+    const btnHighlight = document.getElementById('btn-highlight');
+    const highlightMenu = document.getElementById('highlight-menu');
+    const formatButtons = {
+      bold: document.getElementById('btn-bold'),
+      italic: document.getElementById('btn-italic'),
+      underline: document.getElementById('btn-underline')
+    };
+
+    // Keyboard Shortcuts Visualizer keys elements
+    const keysVisualizer = {
+      ctrl: document.getElementById('key-ctrl'),
+      alt: document.getElementById('key-alt'),
+      s: document.getElementById('key-s'),
+      p: document.getElementById('key-p'),
+      a: document.getElementById('key-a')
+    };
+
+    // Predefined default text
+    const defaultSampleText = "شائد آپ کو معلوم نہیں کہ اردو لکھنا اب نہایت آسان ہو گیا ہے۔ میں نے پہلے بھی عرض کیا تھا کہ وہ یہ کام کرلیا کرے گا لیکن اس نے توجہ نہیں دی۔ قرآن پاک میں ارشادِ باری تعالیٰ ہے: (البقرہ:255) جو کہ نہایت برکت والی آیت ہے۔ تحریر کو بہتر بنانے کےلئے ہمیں رموزِ اوقاف کا خیال رکھنا چاہئیے۔";
+    
+    // Initial State Text
+    let currentRawText = defaultSampleText;
+
+    // Linguistic Database Simulation
+    const databaseErrors = [
+      { id: 1, original: "شائد", corrected: "شاید", type: "spelling", description: "املا کی غلطی: ہمزہ کی غیر ضروری علامت۔", suggestions: ["شاید", "شائد ہی"], isIgnored: false, isCorrected: false },
+      { id: 2, original: "کرلیا", corrected: "کر لیا", type: "combined", description: "ملے ہوئے الفاظ: الفاظ کے درمیان مناسب فاصلہ ضروری ہے۔", suggestions: ["کر لیا", "کر لیا کرے"], isIgnored: false, isCorrected: false },
+      { id: 3, original: "کےلئے", corrected: "کے لیے", type: "combined", description: "ملے ہوئے الفاظ: الفاظ کے درمیان مناسب فاصلہ ضروری ہے۔", suggestions: ["کے لیے", "کے واسطے"], isIgnored: false, isCorrected: false },
+      { id: 4, original: "چاہئیے", corrected: "چاہیے", type: "spelling", description: "املا کی غلطی: درست املا 'چاہیے' ہے۔", suggestions: ["چاہیے", "چاہیں"], isIgnored: false, isCorrected: false },
+      { id: 5, original: "(البقرہ:255)", corrected: "(البقرہ:255)", type: "quranic", description: "مستند قرآنی حوالہ: سورہ البقرہ، آیت 255 (درستی کی تصدیق ہو گئی ہے)۔", suggestions: [], isIgnored: false, isCorrected: false }
+    ];
+
+    let activeErrorsState = [];
+    let isScanned = false;
+    let selectedErrorObj = null;
+    let selectedElement = null;
+
+    // Helper: Show custom Toast notification
+    function showToast(text, icon = 'info', colorClass = 'text-action-blue') {
+      toastText.innerText = text;
+      toastIcon.innerText = icon;
+      
+      // Reset color classes
+      toastIcon.className = "material-symbols-outlined " + colorClass;
+      
+      toast.classList.remove('hidden');
+      toast.style.opacity = '1';
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3500);
+    }
+
+    // Function to calculate word and char count
+    function updateStatusBarMetrics() {
+      const text = editorTextarea.innerText || "";
+      charCount.innerText = text.length;
+      wordCount.innerText = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+    }
+
+    // Function to rebuild HTML with custom tags highlighting errors
+    function buildHighlightedHTML(text) {
+      let tempHTML = text;
+      
+      // Escape HTML characters to prevent rendering problems
+      tempHTML = tempHTML.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      activeErrorsState.forEach(err => {
+        if (err.isIgnored || err.isCorrected) return;
+
+        // Perform exact replacements with highlighted wrappers
+        const escapedWord = err.original.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+        const regex = new RegExp(escapedWord, 'g');
+        
+        let hlClass = "";
+        if (err.type === "spelling") {
+          hlClass = "editor-highlight-spelling";
+        } else if (err.type === "combined") {
+          hlClass = "editor-highlight-combined";
+        } else if (err.type === "quranic") {
+          hlClass = "editor-highlight-quranic";
+        }
+
+        tempHTML = tempHTML.replace(regex, `<span class="${hlClass}" data-err-id="${err.id}">${err.original}</span>`);
+      });
+
+      return tempHTML;
+    }
+
+    // Dynamic Mistakes Dock Sidebar Builder
+    function renderMistakesDock() {
+      const pendingErrors = activeErrorsState.filter(e => !e.isIgnored && !e.isCorrected && e.type !== "quranic");
+      
+      // Count Badge update
+      mistakeBadge.innerText = pendingErrors.length;
+      mistakeCountBadge.innerText = pendingErrors.length;
+
+      if (pendingErrors.length === 0) {
+        dockCards.innerHTML = `
+          <div class="flex flex-col items-center justify-center text-center h-full text-on-surface-variant py-10 space-y-4 select-none">
+            <span class="material-symbols-outlined text-5xl text-emerald-500">check_circle</span>
+            <p class="font-nastaleeq text-sm leading-relaxed max-w-[200px]">
+              کوئی غلطی نہیں ملی! آپ کی تحریر بالکل کامل اور بے داغ ہے۔
+            </p>
+          </div>
+        `;
+        btnFixAll.classList.add('hidden');
+        return;
+      }
+
+      btnFixAll.classList.remove('hidden');
+      dockCards.innerHTML = "";
+
+      pendingErrors.forEach(err => {
+        const card = document.createElement('div');
+        card.className = "bg-surface-subtle border border-surface-bright/50 p-4 rounded-2xl flex flex-col gap-3 hover:border-action-blue/50 transition-all duration-300 group";
+        card.setAttribute('data-card-id', err.id);
+
+        let typeBadgeClass = "";
+        let typeName = "";
+        if (err.type === "spelling") {
+          typeBadgeClass = "bg-red-500/10 text-red-400 border border-red-500/20";
+          typeName = "املا کی غلطی";
+        } else {
+          typeBadgeClass = "bg-blue-500/10 text-blue-400 border border-blue-500/20";
+          typeName = "ملے ہوئے الفاظ";
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-row-reverse justify-between items-center select-none">
+            <span class="font-nastaleeq text-[10px] font-bold px-2 py-0.5 rounded ${typeBadgeClass}">${typeName}</span>
+            <span class="font-mono text-[10px] text-on-surface-variant font-bold">#UPF-0${err.id}</span>
+          </div>
+          <div class="flex flex-row-reverse items-center justify-center gap-3 py-1 font-nastaleeq">
+            <span class="text-red-400 line-through text-lg decoration-2">${err.original}</span>
+            <span class="material-symbols-outlined text-sm text-on-surface-variant">arrow_back</span>
+            <span class="text-emerald-400 text-xl font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">${err.corrected}</span>
+          </div>
+          <p class="font-nastaleeq text-xs text-on-surface-variant text-right leading-relaxed">${err.description}</p>
+          <div class="flex flex-row-reverse gap-2 pt-2 border-t border-surface-bright/40 select-none">
+            <button class="btn-card-correct bg-action-blue/20 hover:bg-action-blue hover:text-white border border-action-blue/30 text-action-blue font-nastaleeq text-xs px-3 py-1.5 rounded-xl transition-all duration-300 flex-1" data-id="${err.id}">
+              درست کریں
+            </button>
+            <button class="btn-card-ignore bg-surface-deep hover:bg-surface border border-surface-bright text-on-surface font-nastaleeq text-xs px-3 py-1.5 rounded-xl transition-all duration-300" data-id="${err.id}">
+              نظر انداز
+            </button>
+          </div>
+        `;
+
+        // Interactive mouse link highlighting back to editor
+        card.addEventListener('mouseenter', () => {
+          const editorSpan = editorTextarea.querySelector(`[data-err-id="${err.id}"]`);
+          if (editorSpan) {
+            editorSpan.classList.add('scale-105', 'shadow-lg');
+            if (err.type === 'spelling') {
+              editorSpan.style.backgroundColor = 'rgba(220, 38, 38, 0.4)';
+            } else {
+              editorSpan.style.backgroundColor = 'rgba(37, 99, 235, 0.4)';
+            }
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          const editorSpan = editorTextarea.querySelector(`[data-err-id="${err.id}"]`);
+          if (editorSpan) {
+            editorSpan.classList.remove('scale-105', 'shadow-lg');
+            editorSpan.style.backgroundColor = '';
+          }
+        });
+
+        dockCards.appendChild(card);
+      });
+
+      // Bind buttons inside cards
+      document.querySelectorAll('.btn-card-correct').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(e.currentTarget.getAttribute('data-id'));
+          applyCorrection(id);
+        });
+      });
+
+      document.querySelectorAll('.btn-card-ignore').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(e.currentTarget.getAttribute('data-id'));
+          ignoreError(id);
+        });
+      });
+    }
+
+    // Apply specific error correction
+    function applyCorrection(errId, chosenWord = null) {
+      const index = activeErrorsState.findIndex(err => err.id === errId);
+      if (index === -1) return;
+
+      const err = activeErrorsState[index];
+      const replacement = chosenWord || err.corrected;
+      
+      // Update actual editor content
+      let text = editorTextarea.innerText;
+      
+      // Safe replacement of exact word
+      text = text.replace(err.original, replacement);
+      
+      err.isCorrected = true;
+      currentRawText = text;
+      
+      // Re-render and update UI
+      editorTextarea.innerHTML = buildHighlightedHTML(currentRawText);
+      renderMistakesDock();
+      updateStatusBarMetrics();
+      closePopover();
+      
+      showToast(`لفظ "${err.original}" کو کامیابی سے "${replacement}" میں تبدیل کر دیا گیا۔`, 'check_circle', 'text-emerald-400');
+    }
+
+    // Ignore specific error
+    function ignoreError(errId) {
+      const index = activeErrorsState.findIndex(err => err.id === errId);
+      if (index === -1) return;
+
+      const err = activeErrorsState[index];
+      err.isIgnored = true;
+      
+      editorTextarea.innerHTML = buildHighlightedHTML(editorTextarea.innerText);
+      renderMistakesDock();
+      closePopover();
+      
+      showToast(`غلطی "${err.original}" کو نظر انداز کر دیا گیا۔`, 'visibility_off', 'text-on-surface-variant');
+    }
+
+    // Close Floater Popover
+    function closePopover() {
+      popover.classList.add('hidden');
+      selectedErrorObj = null;
+      selectedElement = null;
+    }
+
+    // Popover trigger from editor clicking
+    editorTextarea.addEventListener('click', (e) => {
+      const target = e.target;
+      if (target.tagName === 'SPAN' && target.hasAttribute('data-err-id')) {
+        e.stopPropagation();
+        
+        const errId = parseInt(target.getAttribute('data-err-id'));
+        const errObj = activeErrorsState.find(err => err.id === errId);
+        
+        if (!errObj || errObj.isIgnored || errObj.isCorrected) return;
+
+        selectedErrorObj = errObj;
+        selectedElement = target;
+
+        // Populate Floater Popover Data
+        popoverBadge.innerText = errObj.type === "spelling" ? "املا کی غلطی" : (errObj.type === "combined" ? "ملے ہوئے الفاظ" : "قرآنی حوالہ");
+        if (errObj.type === "spelling") {
+          popoverBadge.className = "font-nastaleeq text-xs font-bold text-red-400 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-md";
+        } else if (errObj.type === "combined") {
+          popoverBadge.className = "font-nastaleeq text-xs font-bold text-blue-400 bg-blue-500/10 border border-blue-500/30 px-2 py-0.5 rounded-md";
+        } else {
+          popoverBadge.className = "font-nastaleeq text-xs font-bold text-purple-400 bg-purple-500/10 border border-purple-500/30 px-2 py-0.5 rounded-md";
+        }
+
+        popoverDesc.innerText = errObj.description;
+
+        // Suggestions chips build
+        popoverChips.innerHTML = "";
+        if (errObj.suggestions.length === 0) {
+          popoverChips.innerHTML = `<span class="text-xs text-on-surface-variant font-nastaleeq">کوئی متبادل دستیاب نہیں</span>`;
+          popoverApplyBtn.classList.add('hidden');
+        } else {
+          popoverApplyBtn.classList.remove('hidden');
+          errObj.suggestions.forEach(suggestion => {
+            const chip = document.createElement('button');
+            chip.className = "bg-surface-subtle hover:bg-action-blue hover:text-white border border-surface-bright px-3 py-1 rounded-lg text-sm text-on-surface font-nastaleeq transition-all duration-200";
+            chip.innerText = suggestion;
+            chip.addEventListener('click', () => {
+              applyCorrection(errId, suggestion);
+            });
+            popoverChips.appendChild(chip);
+          });
+        }
+
+        // Bounding positioning calculation
+        const rect = target.getBoundingClientRect();
+        const editorRect = editorTextarea.getBoundingClientRect();
+        
+        // Offset placements
+        popover.style.left = `${rect.left + window.scrollX}px`;
+        popover.style.top = `${rect.bottom + window.scrollY + 8}px`;
+        
+        popover.classList.remove('hidden');
+      } else {
+        closePopover();
+      }
+    });
+
+    // Popover Close Actions
+    popoverCloseBtn.addEventListener('click', closePopover);
+    popoverIgnoreBtn.addEventListener('click', () => {
+      if (selectedErrorObj) ignoreError(selectedErrorObj.id);
+    });
+    popoverApplyBtn.addEventListener('click', () => {
+      if (selectedErrorObj) applyCorrection(selectedErrorObj.id);
+    });
+
+    // Scan documents action simulation
+    btnScan.addEventListener('click', () => {
+      // Setup errors state fresh
+      activeErrorsState = JSON.parse(JSON.stringify(databaseErrors));
+      isScanned = false;
+
+      // Start animation
+      scanBar.classList.remove('hidden');
+      scanBar.classList.add('scanning-active');
+      btnScan.disabled = true;
+      btnScan.classList.add('opacity-50', 'cursor-not-allowed');
+
+      showToast("سافٹ ویئر تحریر کا جائزہ لے رہا ہے، برائے مہربانی انتظار کریں...", "sync", "text-action-blue animate-spin");
+
+      setTimeout(() => {
+        // Complete Scan
+        scanBar.classList.add('hidden');
+        scanBar.classList.remove('scanning-active');
+        btnScan.disabled = false;
+        btnScan.classList.remove('opacity-50', 'cursor-not-allowed');
+        
+        isScanned = true;
+        
+        // Apply highlighting to text
+        currentRawText = editorTextarea.innerText;
+        editorTextarea.innerHTML = buildHighlightedHTML(currentRawText);
+        
+        // Render cards
+        renderMistakesDock();
+        updateStatusBarMetrics();
+        
+        showToast("دستاویز کا تجزیہ مکمل ہو گیا۔ غلط الفاظ کو نمایاں کر دیا گیا ہے۔", "verified", "text-emerald-400");
+      }, 1500);
+    });
+
+    // Batch Actions: Space Cleanup Simulation
+    btnSmartSpace.addEventListener('click', () => {
+      let text = editorTextarea.innerText;
+      let count = 0;
+      
+      // Simulation of space replacements
+      if (text.includes("کرلیا")) {
+        text = text.replace(/کرلیا/g, "کر لیا");
+        count++;
+      }
+      if (text.includes("کےلئے")) {
+        text = text.replace(/کےلئے/g, "کے لیے");
+        count++;
+      }
+
+      currentRawText = text;
+      
+      // Update state
+      activeErrorsState.forEach(err => {
+        if (err.original === "کرلیا" || err.original === "کےلئے") {
+          err.isCorrected = true;
+        }
+      });
+
+      editorTextarea.innerHTML = buildHighlightedHTML(currentRawText);
+      renderMistakesDock();
+      updateStatusBarMetrics();
+      
+      if (count > 0) {
+        showToast(`اسمارٹ اسپیس کی مدد سے ${count} مقامات پر خالی جگہ درست کی گئی۔`, 'space_bar', 'text-action-blue');
+      } else {
+        showToast("تحریر میں کوئی سپیس کی خرابی نہیں پائی گئی۔", 'info', 'text-on-surface-variant');
+      }
+    });
+
+    // Batch Actions: Punctuation Normalizer Simulation
+    btnPunctuation.addEventListener('click', () => {
+      let text = editorTextarea.innerText;
+      let count = 0;
+      
+      // Search for English symbols in text and replace with Urdu symbols
+      if (text.includes("?")) {
+        text = text.replace(/\?/g, "؟");
+        count++;
+      }
+      if (text.includes(",")) {
+        text = text.replace(/,/g, "،");
+        count++;
+      }
+
+      currentRawText = text;
+      editorTextarea.innerHTML = buildHighlightedHTML(currentRawText);
+      updateStatusBarMetrics();
+
+      showToast("رموزِ اوقاف کو کامیابی سے معیاری بنا دیا گیا۔", 'auto_fix_high', 'text-highlight-purple');
+    });
+
+    // Batch Actions: Fix All Errors Simulation
+    btnFixAll.addEventListener('click', () => {
+      showToast("تمام اغلاط کو درست کیا جا رہا ہے...", "sync", "text-emerald-400 animate-spin");
+      
+      setTimeout(() => {
+        activeErrorsState.forEach(err => {
+          if (!err.isIgnored && !err.isCorrected && err.type !== "quranic") {
+            currentRawText = currentRawText.replace(err.original, err.corrected);
+            err.isCorrected = true;
+          }
+        });
+
+        editorTextarea.innerHTML = buildHighlightedHTML(currentRawText);
+        renderMistakesDock();
+        updateStatusBarMetrics();
+        closePopover();
+        
+        showToast("تحریر کی تمام اغلاط کامیابی سے خودکار درست ہو گئیں۔", 'done_all', 'text-emerald-400 animate-pulse');
+      }, 800);
+    });
+
+    // File Utilities: Load Sample Text
+    btnLoadSample.addEventListener('click', () => {
+      editorTextarea.innerText = defaultSampleText;
+      currentRawText = defaultSampleText;
+      
+      // Reset state
+      activeErrorsState = [];
+      renderMistakesDock();
+      updateStatusBarMetrics();
+      closePopover();
+      
+      showToast("ٹیسٹ فائل کامیابی سے لوڈ ہو گئی۔", 'description', 'text-primary');
+    });
+
+    // File Utilities: Clear Editor Text
+    btnClearEditor.addEventListener('click', () => {
+      editorTextarea.innerText = "";
+      currentRawText = "";
+      activeErrorsState = [];
+      renderMistakesDock();
+      updateStatusBarMetrics();
+      closePopover();
+      
+      showToast("ایڈیٹر کی تحریر صاف کر دی گئی۔", 'delete', 'text-error-red');
+    });
+
+    // Contenteditable keydown & input counts tracking
+    editorTextarea.addEventListener('input', () => {
+      updateStatusBarMetrics();
+    });
+
+    // Formatting Actions execution using Document ExecCommand
+    function executeFormat(action) {
+      document.execCommand(action, false, null);
+      editorTextarea.focus();
+      
+      // Highlight button briefly for tactile feedback
+      formatButtons[action].classList.add('bg-action-blue', 'text-white');
+      setTimeout(() => {
+        formatButtons[action].classList.remove('bg-action-blue', 'text-white');
+      }, 300);
+    }
+
+    formatButtons.bold.addEventListener('click', () => executeFormat('bold'));
+    formatButtons.italic.addEventListener('click', () => executeFormat('italic'));
+    formatButtons.underline.addEventListener('click', () => executeFormat('underline'));
+
+    // Custom highlight dropdown controls
+    btnHighlight.addEventListener('click', (e) => {
+      e.stopPropagation();
+      highlightMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('#highlight-menu button').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const color = e.currentTarget.getAttribute('data-color');
+        
+        if (color === 'none') {
+          document.execCommand('removeFormat', false, null);
+        } else {
+          let hexColor = "#ff0";
+          if (color === 'green') hexColor = "#86efac";
+          if (color === 'purple') hexColor = "#d8b4fe";
+          document.execCommand('backColor', false, hexColor);
+        }
+        
+        highlightMenu.classList.add('hidden');
+        editorTextarea.focus();
+        showToast("ہائی لائٹ لاگو ہو گیا۔", 'border_color', 'text-primary');
+      });
+    });
+
+    // Document close floating menus
+    document.addEventListener('click', () => {
+      highlightMenu.classList.add('hidden');
+    });
+
+    // Keyboard Shortcuts Simulation & Visualizer Trigger
+    document.addEventListener('keydown', (e) => {
+      const isCtrl = e.ctrlKey || e.metaKey;
+      const isAlt = e.altKey;
+      
+      // Detect and visually highlight matching keys on our visual board
+      if (isCtrl) {
+        keysVisualizer.ctrl.classList.add('bg-action-blue', 'text-white', 'border-action-blue', 'scale-95');
+        setTimeout(() => keysVisualizer.ctrl.className = "py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200", 250);
+      }
+      if (isAlt) {
+        keysVisualizer.alt.classList.add('bg-action-blue', 'text-white', 'border-action-blue', 'scale-95');
+        setTimeout(() => keysVisualizer.alt.className = "py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200", 250);
+      }
+
+      // Hotkey Actions bindings:
+      
+      // 1. Ctrl + Alt + S = Smart Space Cleanup
+      if (isCtrl && isAlt && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        keysVisualizer.s.classList.add('bg-action-blue', 'text-white', 'border-action-blue', 'scale-95');
+        setTimeout(() => keysVisualizer.s.className = "py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200", 300);
+        btnSmartSpace.click();
+      }
+
+      // 2. Ctrl + Alt + P = Punctuation Cleanup
+      if (isCtrl && isAlt && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        keysVisualizer.p.classList.add('bg-action-blue', 'text-white', 'border-action-blue', 'scale-95');
+        setTimeout(() => keysVisualizer.p.className = "py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200", 300);
+        btnPunctuation.click();
+      }
+
+      // 3. Ctrl + Alt + A = Fix All (Auto correct)
+      if (isCtrl && isAlt && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        keysVisualizer.a.classList.add('bg-action-blue', 'text-white', 'border-action-blue', 'scale-95');
+        setTimeout(() => keysVisualizer.a.className = "py-2.5 bg-surface-subtle border border-surface-bright rounded text-xs transition-all duration-200", 300);
+        
+        const pendingErrors = activeErrorsState.filter(e => !e.isIgnored && !e.isCorrected && e.type !== "quranic");
+        if (pendingErrors.length > 0) {
+          btnFixAll.click();
+        } else {
+          showToast("کوئی فعال اغلاط درست کرنے کے لیے موجود نہیں ہیں۔", 'info');
+        }
+      }
+    });
+
+    // Boot Initialization
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStatusBarMetrics();
+    });
+  </script>
+</body>
+</html>

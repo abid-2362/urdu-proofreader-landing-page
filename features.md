@@ -6,7 +6,7 @@ Below is a detailed overview of the core features and capabilities offered by th
 
 ---
 
-## 🔍 Advanced Spelling & Grammar Engine
+## 🔍 Advanced Spelling Engine
 
 ### 1. Intelligent Spell Checking
 - **Vast Built-in Dictionary**: Powered by an extensive, high-quality Urdu dictionary to identify spelling mistakes instantly.
@@ -18,7 +18,7 @@ Below is a detailed overview of the core features and capabilities offered by th
 - **Instant Auto-Fixes**: Automatically corrects common typographical errors with one click (e.g., `شائد` to `شاید`, `لئے` to `لیے`).
 - **Customizable Rules**: Users can import, export, and manage their own auto-replace rules via a visual manager or CSV files.
 
-### 3. Grammar & Punctuation Cleanup
+### 3. Spaces & Punctuation Cleanup
 - **Smart Space Cleanup**: A dedicated batch processor that scans the entire document to fix missing spaces between words based on learned user mappings and linguistic rules.
 - **Punctuation Normalization**: One-click tool to clean up misplaced punctuation marks and standardize English/Urdu punctuation usage.
 
@@ -43,8 +43,8 @@ Below is a detailed overview of the core features and capabilities offered by th
 ## 🕌 Specialized Tools
 
 ### 7. Quranic Reference Validator
-- **Auto-Detection**: Automatically detects typed Quranic references in the format `(Surah Name: Verses)`.
-- **Validation**: Cross-references the inputted chapter and verse numbers with the actual structure of the Holy Quran to ensure citations are mathematically accurate.
+- **Auto-Detection**: Automatically detects typed Quranic references in the format `(Surah Name Surah Number: Verses Numbers)`.
+Example : `(البقرہ 2: 1-5)`
 
 ---
 
